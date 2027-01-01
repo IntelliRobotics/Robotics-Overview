@@ -27,7 +27,7 @@ for en in (False,True):
   if key=='H':
    lab=f"""<div class="lab"><label>{tr('每轮走剩余距离的百分之几？','How much of the gap per turn?')} <output>50%</output><input type="range" min="25" max="200" step="25" value="50"></label><div id="plot"></div><small>{tr('虚线是终点。负数表示越过终点，单位为厘米。','The dashed line is the goal. Negative gaps mean overshoot. Values in cm.')}</small></div>"""
   nextlink=tr('回到学习地图','Back to map') if i==11 else lessons[i+1][1]
-  href='../' if i==11 else '../'+chr(98+i)+'/'
+  href='index.md' if i==11 else chr(98+i)+'.md'
   (docs/(slug+'.md')).write_text(f"""<div class="meta">{n} / 12　 ·　 {field}</div>
 
 # {title}
@@ -84,4 +84,5 @@ favicon = "assets/logo.svg"
 font = false
 """,encoding='utf8')
  subprocess.run([sys.executable,'-m','zensical','build','-f',str(conf),'--clean'],check=True)
+
 
