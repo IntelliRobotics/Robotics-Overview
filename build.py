@@ -87,9 +87,9 @@ class Edition:
                                    group=page, link=self.pages[page]["route"] + ("#" + anchor if anchor else ""))
         self.labs = {}
         for r in rows("labs"):
-            assert len(r) == 10, r
+            assert len(r) == 12, r
             self.labs[r[0]] = dict(key=r[0], source=r[1], title=r[2+i], intro=r[4+i],
-                                  note=r[6+i], prompt=r[8+i])
+                                  note=r[6+i], prompt=r[8+i], current=r[10+i])
         self.sources = {}
         for r in rows("reading"):
             assert len(r) == 7, r
@@ -103,10 +103,22 @@ class Edition:
         return TEMPLATES.get_template(name+".html").render(
             en=self.en, tr=self.tr, base=self.base, pages=self.pages, lessons=self.lessons,
             systems=self.systems, steps=self.steps, terms=self.terms, labs=self.labs,
-            sources=self.sources, rows=rows, icon=icon, **data).strip()
+            sources=self.sources, rows=rows, icon=icon, lab_text=self.lab_text, **data).strip()
+
+    def lab_text(self, text):
+        # The source is plain text. Only the known [[concept]] markers become links.
+        def linked(match):
+            key = match.group(1)
+            label = self.terms[key]["name"]
+            if self.en:
+                label = label.lower()
+            return self.term_link(key, label)
+        return Markup(re.sub(r"\[\[([a-z0-9-]+)\]\]", linked, html.escape(text)))
 
     def term(self, match):
-        key, text = match.groups()
+        return self.term_link(*match.groups())
+
+    def term_link(self, key, text):
         term = self.terms[key]
         label = html.escape(text or term["name"])
         return (f'<a class="term" href="{self.base}glossary/#{key}" data-term="{key}" '
@@ -185,7 +197,8 @@ class Edition:
             index.append([route, title, desc, ""])
             if route == "glossary/":
                 continue
-            for el in article.select(".prompt, .read-next, .book-loop, svg, .article-footer"):
+            # Preview cards duplicate titles and descriptions on the destination pages.
+            for el in article.select(".prompt, .read-next, .book-loop, svg, .article-footer, .chapter-list, .two-more, .system-grid"):
                 el.decompose()
             anchor, heading, chunk = "", "", []
             def finish():
@@ -193,10 +206,12 @@ class Edition:
                     index.append([route + ("#" + anchor if anchor else ""), title,
                                   " ".join(chunk), heading])
             for el in article.select("h2, h3, p, tr, li, summary"):
-                if el.name in ["h2","h3"]:
+                if el.name in ["h2","h3"] or (el.name == "summary" and el.parent.has_attr("id")):
                     finish()
-                    parent = el.find_parent(attrs={"data-lab": True})
+                    parent = el.find_parent(["div", "section", "details"], id=True)
                     anchor = el.get("id") or (parent.get("id") if parent else "") or ""
+                    if anchor.startswith("__"):
+                        anchor = ""
                     heading, chunk = el.get_text(" ",strip=True), []
                 elif not el.find(["p","li","h2","h3"]):
                     chunk.append(el.get_text(" ",strip=True))

@@ -294,9 +294,14 @@ dialog::backdrop { background:#0d203e55; backdrop-filter:blur(3px) }
 .lab-index { position:sticky; top:calc(var(--head) + 24px); display:flex; flex-direction:column; gap:3px }
 .md-typeset .lab-index a { display:flex; align-items:baseline; gap:13px; border-radius:9px; font-size:15px; padding:10px 12px; color:var(--sub) }
 .md-typeset .lab-index a:hover,.md-typeset .lab-index a[aria-current] { color:var(--blue); background:var(--pale) }
-.lab-index b { font-size:14px }
+.lab-index b { font-size:14px; flex:none; white-space:nowrap }
 .lab-chapter:not(:last-child) { border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:42px }
 .lab-chapter .prompt { margin-top:14px }
+.prompt-modes { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px }
+.prompt-modes button { padding:7px 12px; min-height:36px; color:#385375; background:#fff; border:1px solid #cbdcf7; border-radius:8px; font:600 14px/1.4 var(--font) }
+.prompt-modes button:hover { border-color:var(--blue) }
+.prompt-modes button[aria-pressed="true"] { color:#fff; background:var(--blue); border-color:var(--blue) }
+@media print { .prompt-modes { display:none } }
 .md-typeset .experiment { padding:25px; border-radius:16px; border:1px solid #dbe6f5; margin:26px 0; background:#fff; font:16px/1.65 var(--font) }
 .lab-pages .experiment { margin:0 }
 .md-typeset .try-it .experiment { padding:0; margin:11px 0 19px; background:none; border:none; border-radius:0 }

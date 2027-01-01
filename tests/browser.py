@@ -102,6 +102,12 @@ def interactions(browser, base, en, errors):
     loc("#results a[href*='systems/']").first.wait_for()
     p.keyboard.press("Escape")
     p.goto(root+"map/")
+    # A search hit in a hidden panel must reveal it even on the same page.
+    loc(".finder-open").click()
+    loc("#finder input").fill(loc("#view-4 h3").text_content())
+    loc("#results a[href$='map/#view-4']").click()
+    loc("#view-4").wait_for()
+    assert loc("[data-view='4']").get_attribute("aria-pressed")=="true"
     for n in (5,2,4,3,1):
         loc(f'[data-view="{n}"]').click()
         assert loc(f"#view-{n}").is_visible() and loc(".view:visible").count()==1
@@ -118,14 +124,27 @@ def interactions(browser, base, en, errors):
     for key,sample in expectations.items():
         lab=loc('#'+key)
         read=lab.locator(".readings")
+        box=loc(".lab-chapter:has(#"+key+") .prompt")
+        question=box.locator(".prompt-body")
+        initial_question=question.inner_text()
+        assert sample in initial_question or key in ("stop","clock"),(key,initial_question)
         assert sample in read.inner_text(),(key,read.inner_text())
         initial=read.inner_text()
         for knob in lab.locator("input").all():
             knob.press("End")
             assert "NaN" not in lab.inner_text() and "Infinity" not in lab.inner_text()
+            high=question.inner_text()
             knob.press("Home")
+            assert question.inner_text()!=high
+            assert all(w not in text for text in (question.inner_text(),high) for w in ("@","undefined","NaN"))
+        box.locator('[data-mode="practice"]').click()
+        practice=question.inner_text()
+        assert practice!=initial_question
         lab.locator("[data-reset]").click()
         assert read.inner_text()==initial
+        assert question.inner_text()==practice
+        box.locator('[data-mode="current"]').click()
+        assert question.inner_text()==initial_question
     def adjust(key,value,n=0):
         lab=loc("#"+key)
         lab.locator("input").nth(n).evaluate("(el,val)=>{el.value=val;el.dispatchEvent(new Event('input'))}",value)
@@ -143,12 +162,28 @@ def interactions(browser, base, en, errors):
     assert "120 rpm" in adjust("gear",5)
     assert "10.8" in adjust("cycle",5)
     assert "5 ms" in adjust("clock",14)
+    box=loc(".lab-chapter:has(#power) .prompt")
+    box.locator('[data-copy]').click()
+    p.wait_for_function("document.querySelector('.lab-chapter:has(#power) [data-copy]').classList.contains('copied')")
+    copied=p.evaluate("navigator.clipboard.readText()")
+    assert copied==box.locator(".prompt-body").inner_text().strip() and "337.5 W" in copied
+    loc("#power [data-term=internal]").click()
+    assert loc("#term-name").inner_text()==("Internal resistance" if en else "内阻")
+    p.keyboard.press('Escape')
     p.goto(root+"systems/control/")
     loc(".extra summary").click()
     assert "LQR" in loc(".extra").inner_text()
     p.goto(root+"systems/planning/")
     loc(".extra summary").click()
     assert "RRT" in loc(".extra").inner_text()
+    loc(".finder-open").click()
+    loc("#finder input").fill("LQR")
+    loc("#results a[href$='systems/control/#further']").click()
+    loc("details#further[open]").wait_for()
+    assert "LQR" in loc("#further").inner_text()
+    loc("#language").click()
+    assert p.url==other+"systems/control/#further"
+    loc("details#further[open]").wait_for()
     p.set_viewport_size({"width":390,"height":844})
     p.goto(root)
     loc(".hamburger").click()
@@ -189,6 +224,9 @@ def layouts(browser,base,errors,full):
               if(right.width && (left.right>right.left || right.right>tools.left)) issues.push('overlapping navigation');
               if([...document.images].some(im=>im.complete && !im.naturalWidth))issues.push('broken image');
               if(document.querySelectorAll('[data-lab]').length!==document.querySelectorAll('.readings').length)issues.push('missing instrument');
+              for (const n of document.querySelectorAll('.lab-index b')) {
+                if (n.clientHeight>parseFloat(getComputedStyle(n).lineHeight)+2) issues.push('wrap in lab number '+n.textContent);
+              }
               return [...new Set(issues)]
             }""")
             if report: errors.add(f"{w}px {path or '/'} {report}")

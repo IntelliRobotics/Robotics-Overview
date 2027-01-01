@@ -42,7 +42,7 @@ Combine the three and you have [[pid|PID control]]. You may only need one or two
 
 {{lab:feedback}}
 
-<details class="extra" markdown="1">
+<details class="extra" id="further" markdown="1">
 <summary>Go further · When a single multiplier is not enough</summary>
 
 | Problem | Method to explore |

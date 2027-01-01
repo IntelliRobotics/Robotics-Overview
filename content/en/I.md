@@ -22,7 +22,7 @@ Now imagine carpet costs three seconds per cell and tiles cost one. Fewer steps 
 
 Add an optimistic estimate of the time left to focus the search towards the goal. That gives [[astar|A* search]]. In this four-way grid, the remaining row and column distances added together and multiplied by the quickest cell time give an estimate that cannot be too high.
 
-<details class="extra" markdown="1">
+<details class="extra" id="further" markdown="1">
 <summary>Go further · Different constraints suggest different searches</summary>
 
 | Constraint | Approach |

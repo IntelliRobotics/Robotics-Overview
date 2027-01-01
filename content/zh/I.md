@@ -22,7 +22,7 @@
 
 如果再加一个对“还要走多久”的乐观估计，引导搜索优先靠近终点，就有了[[astar]]。在这个四方向例子里，还差几行加几列，再乘每格最短时间，就是一个不会高估的估计。
 
-<details class="extra" markdown="1">
+<details class="extra" id="further" markdown="1">
 <summary>继续读 · 遇到不同限制时怎么找路</summary>
 
 | 限制 | 另一种思路 |

@@ -32,7 +32,7 @@
   </div>
 </section>
 <div class="shell">
-  <section class="page-block first-map">
+  <section class="page-block first-map" id="loop">
     <div class="block-top"><h2>{{ tr('一次动作，五个环节','Five steps behind one move') }}</h2>
     <a class="text-link" href="{{ base }}map/">{{ tr('查看完整框架','View the full map') }}{{ icon('arrow-right',17) }}</a></div>
     {% set current = '' %}{% include "loop.html" %}
@@ -52,7 +52,7 @@
       </aside>
     </div>
   </section>
-  <section class="book-tools page-block">
+  <section class="book-tools page-block" id="ask">
     <div><h2>{{ tr('遇到陌生的词？','Stuck on a word?') }}</h2><p>{{ tr('点一下带虚线的词，比如','Select a dotted word like') }} <a class="term" href="{{ base }}glossary/#feedback" data-term="feedback" aria-haspopup="dialog">{{ terms.feedback.name }}</a>{{ tr('，就能看到解释和例子。也可以复制这里的提问，粘贴到你常用的 AI 对话里。',' to open a definition and an example. Or copy this prompt into your favourite AI chat.') }}</p><a href="{{ base }}glossary/" class="text-link">{{ tr('打开概念词典','Open the glossary') }}{{ icon('arrow-right',16) }}</a></div>
     {% set prompt = tr('我第一次学机器人。请用一辆在标线前停车的小车，解释“反馈”是什么意思。先给一个生活中的例子，再让我判断：如果只定时走两秒，车能知道自己停准了吗？请等我回答再继续。','I’m new to robotics. Explain feedback using a rover stopping at a line. Start with an everyday example. Then ask me if a two-second timer alone can tell the rover it stopped in the right place. Wait for my answer.') %}
     {% include 'prompt.html' %}

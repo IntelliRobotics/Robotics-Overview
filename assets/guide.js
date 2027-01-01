@@ -254,6 +254,7 @@
     const a=e.target.closest('a');
     if(!a) return;
     finder.close();
+    if(a.href===location.href) revealSection();
     if(filter){filter.value='';one('#category').value='';filter.dispatchEvent(new Event('input'))}
   });
   finder.addEventListener('keydown',e=>{
@@ -279,14 +280,25 @@
     all('[data-panel]').forEach(panel=>panel.hidden=panel.dataset.panel!==id);
     all('[data-view]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.view===id)));
   };
+  function revealSection() {
+    const panel=location.hash.match(/^#view-([1-5])$/);
+    if (panel) setView(panel[1]);
+    const target=panel ? one('#view-'+panel[1]) : location.hash==='#further' ? one('details#further') : null;
+    if (!target) return;
+    if (target.tagName==='DETAILS') target.open=true;
+    target.scrollIntoView({block:'start'});
+  }
   if(one('[data-view]')) {
-    const hash=location.hash.match(/^#view-([1-5])$/);
-    setView(hash?.[1] || '1');
+    setView('1');
     all('[data-view]').forEach(btn=>btn.addEventListener('click',()=>{
       setView(btn.dataset.view);
       history.replaceState(null,'','#view-'+btn.dataset.view);
       syncHash();
     }));
+  }
+  if(one('[data-view], details#further')) {
+    revealSection();
+    addEventListener('hashchange',revealSection);
   }
   if (one('.lab-index')) {
     const links=all('.lab-index a');

@@ -42,7 +42,7 @@
 
 {{lab:feedback}}
 
-<details class="extra" markdown="1">
+<details class="extra" id="further" markdown="1">
 <summary>继续读 · 当一个简单的比例不够用</summary>
 
 | 遇到的问题 | 可以了解的方法 |

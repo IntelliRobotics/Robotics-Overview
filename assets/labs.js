@@ -79,7 +79,7 @@
       knobs:[[t('减速比','Reduction ratio'),1,10,1,5,': 1']],
       run(n) {
         return [chart(t('转速','Speed'),100/n,t('转矩','Torque'),n*10),num(600/n)+' rpm',num(.18*n)+' N·m',
-          t('每分钟圈数','Turns per minute')+' = 600 / '+n+'　'+t('转矩','Torque')+' = 0.2 × '+n+' × 0.9'];
+          t('每分钟圈数','Turns per minute')+' = 600 / '+n+'<br>'+t('转矩','Torque')+' = 0.2 × '+n+' × 0.9'];
       }
     },
     power: {
@@ -87,7 +87,7 @@
       run(a) {
         const v=12.6-a*.015, h=a*a*.015;
         return [chart(t('端电压','Voltage'),v/12.6*100,t('内部发热','Heating'),h/6),v.toFixed(2)+' V',num(h)+' W',
-          '12.6 − '+a+' × 0.015 = '+num(v)+' V　'+a+'² × 0.015 = '+num(h)+' W'];
+          '12.6 − '+a+' × 0.015 = '+v.toFixed(2)+' V<br>'+a+'² × 0.015 = '+num(h)+' W'];
       }
     },
     drift: {
@@ -109,6 +109,33 @@
   };
   document.querySelectorAll('[data-lab]').forEach(el=>{
     const demo=demos[el.dataset.lab], root=el.querySelector('.workbench');
+    // Only the lab directory pairs a prompt with a live experiment. Lesson
+    // questions stay independent of any changes to the embedded sliders.
+    const prompt=el.closest('.lab-chapter')?.querySelector('.prompt');
+    const modes=prompt?.querySelector('[data-question]');
+    const body=prompt?.querySelector('.prompt-body');
+    const practice=body?.textContent;
+    let current='', mode='current';
+    function showQuestion() {
+      if(!modes) return;
+      const question=mode==='current'?current:practice;
+      if(body.textContent===question) return;
+      body.textContent=question;
+      prompt.querySelector('[data-fallback]').hidden=true;
+      const copy=prompt.querySelector('[data-copy]');
+      copy.classList.remove('copied');
+      copy.querySelector('span').textContent=t('复制提问','Copy prompt');
+    }
+    if(modes) {
+      modes.hidden=false;
+      modes.querySelectorAll('button').forEach(button=>{
+        button.addEventListener('click',()=>{
+          mode=button.dataset.mode;
+          modes.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+          showQuestion();
+        });
+      });
+    }
     const canvas=document.createElement('div'), controls=document.createElement('div'), output=document.createElement('div');
     canvas.className='instrument'; output.className='readings'; output.setAttribute('role','status');
     root.append(canvas,controls,output);
@@ -130,6 +157,11 @@
       const [view,a,b,formula]=demo.run(...values);
       canvas.innerHTML=view;
       output.innerHTML='<div><b>'+a+'</b><strong>'+b+'</strong></div><span>'+formula+'</span>';
+      if (modes) {
+        const fields={x:values[0],y:values[1],a,b};
+        current=modes.dataset.question.replace(/@([xyab])\b/g,(_,key)=>fields[key]);
+        showQuestion();
+      }
     }
     el.querySelector('[data-reset]').addEventListener('click',()=>{
       sliders.forEach(({input,val})=>input.value=val);

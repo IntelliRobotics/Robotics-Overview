@@ -22,8 +22,10 @@
 
 - 点首页小车的四处标注或正文虚线词，看解释和实例。按 `Esc` 返回。按 `/` 搜索两种语言的词条。
 - 每一课都有自测和提问框。先自己想，再展开答案。点 **复制提问**，自行粘贴到 AI 对话中。网站不会向 AI 服务发送内容。
+- 在[互动实验](https://intellirobotics.github.io/Robotics-Overview/labs/)里，拖动滑块后，**解释当前结果**会把你的数字写进提问框。选 **换一道练习** 可以试一道新题。
 - 标记已读后，首页会带你回到还没读的课。记录只保存在当前浏览器。切换中英文时保留章节和小节。
 - Select a rover label or dotted word for an explanation. Press `Esc` to return, or `/` to search. Try a self-check before opening its answer.
+- Move a slider in the [lab](https://intellirobotics.github.io/Robotics-Overview/en/labs/). **My result** includes your values in the prompt. Choose **Practice question** for a fresh problem.
 - **Copy prompt** puts the question on your clipboard. Paste it into an AI chat of your choice. The site does not contact an AI service. Reading progress stays in this browser across both languages.
 
 ### 内容与本地运行 · Sources and local preview

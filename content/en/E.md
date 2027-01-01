@@ -2,7 +2,9 @@ Driving works well on its own. The lift also works well on its own. Start both t
 
 ## E1　Separate four readings { #E1 }
 
-Imagine a battery and two branches on paper. When a circuit is closed, electric charge moves around it. The amount of charge passing a point each second is [[current|current]], measured in amperes (A). If each branch draws 3 A at the same time, the battery supplies 6 A.
+Draw two routes on paper. One runs from the battery through a wheel motor and back to the battery. The other connects the same two battery terminals through the lift motor. Each separate route is a **branch**.
+
+Imagine a short stretch of metal wire as a corridor. It contains tiny particles called electrons, each carrying a little negative electric charge. When the circuit is complete, electrons drift along the wire. Draw an imaginary line across the corridor. The net charge passing the line each second is [[current|current]], measured in amperes (A). If both branches draw 3 A each, the battery supplies 6 A.
 
 The energy difference per unit of charge between two points is [[voltage|voltage]], measured in volts (V). At a given voltage, a simple resistor that opposes the flow more strongly passes less current. We measure this [[resistance|resistance]] in ohms (Ω).
 

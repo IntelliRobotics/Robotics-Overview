@@ -108,6 +108,9 @@ def run():
         index = json.loads((SITE/prefix/"atlas/search.json").read_text(encoding="utf-8"))
         for url,*_ in index:
             exists(prefix,url)
+        indexed = {row[0] for row in index}
+        for path in [*(f"map/#view-{n}" for n in range(1,6)), "systems/control/#further", "systems/planning/#further"]:
+            check(path in indexed, prefix+path, "Missing search target in a collapsible section")
         for key,term in edition.terms.items():
             exists(prefix,term["link"])
             exists(prefix,"glossary/#"+key)
