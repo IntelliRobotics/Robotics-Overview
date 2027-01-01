@@ -1,0 +1,36 @@
+:root{--md-primary-fg-color:#155748;--md-accent-fg-color:#167862;--ink:#103e35;--md-typeset-a-color:#126955;--md-text-font:system-ui,"Microsoft YaHei"}
+.md-header{background:#fff;color:var(--ink);border-bottom:1px solid #dde7e3;box-shadow:none}
+.md-header__button.md-logo img{height:1.6rem;width:1.6rem}
+.md-typeset{font-size:.84rem;line-height:1.9;color:#263e39}
+.md-typeset h1,.md-typeset h2{color:var(--ink);font-weight:750;letter-spacing:-.03em}
+.md-typeset h1{margin:.45em 0 .8em;font-size:2rem}
+.md-typeset h2{font-size:1.2rem}
+.hero{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;background:#e6f5ed;border-radius:1.1rem;overflow:hidden}
+.hero>div{padding:2rem 0 2rem 2.45rem}
+.hero img{mask-image:linear-gradient(90deg,transparent,#000 15%);width:100%}
+.hero h1{font-size:clamp(32px,4vw,58px);line-height:1.18;margin:.35em 0!important}
+.hero p{max-width:26rem;color:#416159;margin:.8rem 0 1.3rem}
+.meta,.cards b{font:bold .68rem monospace;color:#19735c;letter-spacing:.1em}
+.md-typeset .start,.ask button,.md-typeset .next{display:inline-block;background:#14594b;color:white;padding:.52rem 1.05rem;border-radius:.55rem;font-weight:650;cursor:pointer}
+.md-typeset .start:hover,.md-typeset .next:hover,.ask button:hover{background:#0a7860;color:white}
+.maphead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:1.6rem 0 .8rem;gap:.3rem}
+.maphead h2{margin:0}
+.maphead span,.cards small{font-size:.73rem;color:#54736b}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.cards a{display:grid;grid-template-rows:auto 1fr auto;gap:.45rem;border:1px solid #d6e5df;border-radius:.8rem;padding:1rem;color:var(--ink);line-height:1.5}
+.cards a:hover{background:#f0faf4;border-color:#48957f}
+.cards b span{float:right;font-size:.9rem}
+.term{color:#08705b;border-bottom:1px dashed;cursor:help;font-weight:600}
+.definition{border:0;max-width:min(90%,22rem);border-radius:.8rem;padding:1.3rem;color:var(--ink);line-height:1.8;font-size:.88rem}
+.definition::backdrop{background:#102e2977}
+.definition button,.ask button{float:right;cursor:pointer;font-size:.75rem}
+.ask,.lab{background:#eef7f2;border-radius:.75rem;padding:1rem;margin:1.4rem 0}
+.ask p{clear:both;padding-top:.5rem;margin-bottom:0}
+.lab input{width:100%;accent-color:#166559}
+#plot div{background:linear-gradient(90deg,transparent 49.8%,#708f86 50%,transparent 50.2%);position:relative;height:1.6rem;font:14px monospace}
+#plot i{position:absolute;top:4px;border-radius:50%;background:#147864;width:12px;height:12px}
+.switch{padding:.25rem .6rem;border:1px solid #bed8cf;border-radius:.5rem;font-size:.75rem;white-space:nowrap;margin:0 .5rem}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}.hero>div{padding:1.4rem}}
+@media(max-width:680px){.hero{grid-template-columns:1fr}.hero img{max-height:210px}.hero>div{padding:1.2rem 1.2rem 0}.cards{gap:.45rem}.cards a{padding:.7rem}.md-typeset h1{font-size:1.55rem}.md-header__title{margin-left:.2rem}.maphead{display:grid}}
+
+.md-typeset .cards a,.md-typeset a.start,.md-typeset a.next{text-decoration:none!important}
