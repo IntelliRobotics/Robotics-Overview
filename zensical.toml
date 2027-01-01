@@ -1,0 +1,63 @@
+[project]
+site_name = "机器人入门"
+site_url = "https://intellirobotics.github.io/Robotics-Overview/"
+site_description = "和一辆小车一起，从零理解机器人的感知、判断与动作。"
+docs_dir = ".stage/zh"
+site_dir = "site"
+use_directory_urls = true
+extra_css = ["atlas/guide.css"]
+extra_javascript = ["atlas/terms.js", "atlas/guide.js", "atlas/labs.js"]
+nav = [
+  { "首页" = "index.md" },
+  { "入门七课" = [
+    { "01 · 从任务开始" = "learn/mission.md" },
+    { "02 · 看见周围" = "learn/sense.md" },
+    { "03 · 判断位置" = "learn/estimate.md" },
+    { "04 · 选择路线" = "learn/plan.md" },
+    { "05 · 边走边改" = "learn/control.md" },
+    { "06 · 让车轮转动" = "learn/move.md" },
+    { "07 · 检查结果" = "learn/test.md" },
+  ] },
+  { "学科地图" = "map.md" },
+  { "十二个系统" = [
+    { "A · 任务与系统工程" = "systems/tasks.md" },
+    { "B · 结构与制造" = "systems/structure.md" },
+    { "C · 底盘与运动" = "systems/chassis.md" },
+    { "D · 机构与电机" = "systems/actuation.md" },
+    { "E · 供电与能源" = "systems/energy.md" },
+    { "F · 传感器与测量" = "systems/sensors.md" },
+    { "G · 视觉与定位" = "systems/vision.md" },
+    { "H · 建模与控制" = "systems/control.md" },
+    { "I · 规划与学习" = "systems/planning.md" },
+    { "J · 计算与通信" = "systems/software.md" },
+    { "K · 人机协作" = "systems/people.md" },
+    { "L · 仿真与验证" = "systems/experiments.md" },
+  ] },
+  { "互动实验" = "labs.md" },
+  { "概念词典" = "glossary.md" },
+  { "拓展阅读" = [
+    { "机器人形态" = "more/robots.md" },
+    { "课程与战队" = "more/teams.md" },
+  ] },
+  { "学习资源" = "resources.md" },
+]
+
+[project.theme]
+variant = "modern"
+custom_dir = "overrides"
+language = "zh"
+logo = "atlas/mark.svg"
+favicon = "atlas/mark.svg"
+font = false
+features = ["navigation.tracking", "toc.follow"]
+
+[project.plugins.search]
+enabled = false
+
+[project.markdown_extensions]
+attr_list = {}
+tables = {}
+md_in_html = {}
+admonition = {}
+pymdownx.details = {}
+toc = { permalink = false, toc_depth = 2 }

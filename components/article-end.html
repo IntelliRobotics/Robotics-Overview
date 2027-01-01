@@ -1,0 +1,28 @@
+## {{ tr('想一想','Check your thinking') }} {{ '{ #check }' }}
+
+<p>{{ q }}</p>
+<details class="answer"><summary>{{ tr('展开参考答案','Show an answer') }}</summary><p>{{ answer }}</p></details>
+{% include 'prompt.html' %}
+<div class="article-footer">
+  <div class="relations">
+    <b>{{ tr('可以接着读','Related subjects') }}</b>
+    {% for key in item.related %}<a href="{{ base }}{{ pages[key].route }}">{{ key }} · {{ pages[key].short }}</a>{% endfor %}
+  </div>
+  {% if kind == 'map' %}
+  <details class="references">
+    <summary>{{ tr('延伸资料与阅读问题','Sources and reading questions') }}</summary>
+    {% for source in sources.values() if item.key in source.group %}
+    <div><a href="{{ source.url }}">{{ source.name }} {{ icon('arrow-up-right',13) }}</a><p>{{ source.task }}</p></div>
+    {% endfor %}
+  </details>
+  {% endif %}
+  <div class="article-meta">
+    <a href="{{ base }}resources/#reading">{{ tr('原文第 ' ~ item.source ~ ' 页','Source pp. ' ~ item.source) }}</a>
+    {% if kind == 'learn' %}<button type="button" data-mark="{{ item.key }}" aria-pressed="false">{{ icon('circle-check',17) }}<span>{{ tr('标记为已读','Mark as read') }}</span></button>{% endif %}
+  </div>
+</div>
+<nav class="read-next" aria-label="{{ tr('相邻章节','Chapter navigation') }}">
+  <a href="{{ base }}{{ previous.route if previous else '#start' }}">{{ icon('arrow-left',18) }}<div><small>{{ tr('上一篇','Previous') if previous else tr('首页','Home') }}</small><b>{{ previous.short if previous else tr('入门课程','Lessons') }}</b></div></a>
+  {% if item.key == '07' %}<a href="{{ base }}map/"><div><small>{{ tr('接下来','Next') }}</small><b>{{ tr('探索学科地图','Explore the map') }}</b></div>{{ icon('arrow-right',18) }}</a>
+  {% else %}<a href="{{ base }}{{ following.route if following else 'resources/#reading' }}"><div><small>{{ tr('下一篇','Next') }}</small><b>{{ following.short if following else tr('十套教学资料','Reading list') }}</b></div>{{ icon('arrow-right',18) }}</a>{% endif %}
+</nav>

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {% set en = config.theme.language == 'en' %}
+  <meta name="theme-color" content="#ffffff">
+  {% if page and page.canonical_url %}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page.meta.title | e }} · {{ config.site_name }}">
+    <meta property="og:description" content="{{ page.meta.description | e }}">
+    <meta property="og:image" content="https://intellirobotics.github.io/Robotics-Overview/atlas/rover.webp">
+    <meta property="og:url" content="{{ page.canonical_url }}">
+  {% endif %}
+  {% if page and page.meta and page.meta.section == 'home' %}
+    <link rel="preload" as="image" href="{{ 'atlas/rover.webp' | url }}" fetchpriority="high">
+  {% endif %}
+{% endblock %}
+{% block footer %}
+  {% set en = config.theme.language == 'en' %}
+  <footer class="book-foot"><div class="shell">
+    <a href="{{ base_url }}/" class="foot-brand"><img src="{{ 'atlas/mark.svg' | url }}" width="27" height="27" alt="">{{ config.site_name }}</a>
+    <a href="{{ base_url }}/resources/">{{ 'Sources & reading' if en else '资料与出处' }}</a>
+    <a href="https://github.com/IntelliRobotics/Robotics-Overview">GitHub ↗</a>
+    <a href="https://github.com/zensical/zensical">{{ 'Built with Zensical' if en else '使用 Zensical 构建' }}</a>
+  </div></footer>
+  <dialog id="term-box" aria-labelledby="term-name">
+    <div class="dialog-top"><div><h2 id="term-name"></h2><span id="term-alt"></span></div><button type="button" class="plain-icon" data-close aria-label="{{ 'Close' if en else '关闭' }}">{% include ".icons/lucide/x.svg" %}</button></div>
+    <p id="term-meaning"></p><p id="term-example"></p>
+    <div class="term-actions"><a id="term-more">{{ 'Read in context' if en else '去正文看看' }} →</a><button type="button" data-copy-term>{% include ".icons/lucide/copy.svg" %}<span>{{ 'Copy question' if en else '复制提问' }}</span></button></div>
+    <div data-manual hidden></div>
+  </dialog>
+  <dialog id="finder" aria-label="{{ 'Search this book' if en else '搜索全站' }}">
+    <div class="search-line">{% include ".icons/lucide/search.svg" %}<input type="search" autocomplete="off" placeholder="{{ 'Search lessons and concepts' if en else '搜索课程、概念和实验' }}" aria-label="{{ 'Search term' if en else '搜索词' }}"><button type="button" data-close aria-label="{{ 'Close' if en else '关闭' }}">Esc</button></div>
+    <div class="finder-body"><div id="finder-status" role="status"></div><div id="results"></div></div>
+  </dialog>
+  <div class="copy-toast" role="status" aria-live="polite"></div>
+{% endblock %}

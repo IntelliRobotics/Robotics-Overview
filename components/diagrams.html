@@ -1,0 +1,79 @@
+{% if diagram == 'line' %}
+<figure class="lesson-fig">
+  <svg viewBox="0 0 560 176" role="img" aria-label="{{ tr('车头从零刻度出发，终点在一百厘米处。','The nose starts at zero. The goal is 100 centimetres away.') }}">
+    <defs><pattern id="ticks" width="40" height="14" patternUnits="userSpaceOnUse" x="80" y="105"><path d="M0 1v10m8-10v5m8-5v5m8-5v5m8-5v5" stroke="#7190b7" stroke-width="1.6"/></pattern></defs>
+    <rect x="472" y="28" width="16" height="78" rx="3" fill="#bdeed9"/>
+    <path d="M16 105H535M80 36V116M480 24V116" stroke="#6384b6" fill="none" stroke-width="1.6"/>
+    <rect x="80" y="105" width="400.5" height="12" fill="url(#ticks)"/>
+    {% for x in [80,480] %}<g transform="translate({{x}},0)" opacity="{{ '1' if loop.first else '.64' }}">
+      <rect x="-55" y="68" width="55" height="25" rx="6" fill="#2563eb"/>
+      <path d="M-22 70V58" stroke="#29509f" stroke-width="6"/>
+      <rect x="-34" y="43" width="33" height="18" rx="7" fill="#dbeaff" stroke="#2563eb" stroke-width="2"/>
+      <circle cx="-10" cy="52" r="5" fill="#233556"/><circle cx="-9" cy="50" r="1.7" fill="white"/>
+      {% for cx in [-43,-13] %}<circle cx="{{cx}}" cy="94" r="11" fill="#273a5d"/><circle cx="{{cx}}" cy="94" r="5" fill="#a9c9ff"/>{% endfor %}
+    </g>{% endfor %}
+    <path d="M100 76H401m-8-7 8 7-8 7" stroke="#2465ed" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g font-size="16" font-weight="600" text-anchor="middle" fill="#3d5e89">
+      <text x="80" y="141">0 cm</text><text x="280" y="141">50 cm</text><text x="480" y="141">100 cm</text>
+      <text x="80" y="25">{{ tr('起点','Start') }}</text><text x="480" y="20">{{ tr('标线','Target') }}</text>
+      <text x="249" y="62" fill="#1858d7">1 m = 100 cm</text>
+    </g>
+  </svg>
+  <figcaption>{{ tr('从车头量到车头，两次都用同一个点。','Measure from nose to nose. Keep the reference point fixed on the rover.') }}</figcaption>
+</figure>
+{% elif diagram == 'time' %}
+<figure class="lesson-fig time-fig">
+  <div><b>96 cm</b><span>{{ tr('拍照时','At capture') }}</span></div>
+  <div><small>0.1 s</small><i></i><small>+ 7 cm</small></div>
+  <div><b>103 cm</b><span>{{ tr('收到时','At receipt') }}</span></div>
+  <figcaption>{{ tr('照片传过来时，车还在向前走。','The rover keeps moving while the picture travels.') }}</figcaption>
+</figure>
+{% elif diagram == 'choose' %}
+<div class="decision">
+  {% for question, label, text in [
+  (tr('机构够得着目标吗？','Is the target physically possible?'),tr('不能','No'),tr('先改动机构、动力或目标。','Revise the mechanism, power or target.')),
+  (tr('测得准，也来得及吗？','Are readings accurate and timely?'),tr('没有','No'),tr('先校对读数，找出延迟。','Check measurements and delay.')),
+  (tr('简单方法已经达标吗？','Does a simple method pass?'),tr('是','Yes'),tr('保留它，换条件复查。','Keep it and retest in new conditions.')),
+  (tr('还有什么限制？','What limit remains?'),tr('再选','Choose'),tr('看多个量的相互影响、不能越过的边界和未知的变化。','Consider interacting quantities, hard limits and unexpected changes.'))] %}
+    <div><strong>{{ loop.index }} · {{ question }}</strong><span><b>{{ label }}</b>{{ text }}</span></div>
+    {% if not loop.last %}<i>{{ icon('arrow-down',16) }}{{ tr('是','Yes') if loop.index < 3 else tr('否','No') }}</i>{% endif %}
+  {% endfor %}
+</div>
+{% elif diagram == 'frame' %}
+<figure class="lesson-fig bearings">
+  <svg viewBox="0 0 440 185" role="img" aria-label="{{ tr('两辆模型车分别朝北和朝东，蓝色箭头都指向场地东边。','The two rovers face north and east. Both blue arrows point east in the room.') }}">
+    <defs><pattern id="cells" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#d6e4f5" stroke-width="1" fill="none"/></pattern></defs>
+    {% for x in [95,307] %}
+    <g transform="translate({{x}} 87)">
+      <rect x="-86" y="-69" width="188" height="128" fill="url(#cells)" rx="8"/>
+      <g fill="#496788" font-size="12" text-anchor="middle"><text x="0" y="-59">{{ tr('北','N') }}</text><text x="-77" y="4">{{ tr('西','W') }}</text><text x="97" y="4">{{ tr('东','E') }}</text><text x="0" y="55">{{ tr('南','S') }}</text></g>
+      <g transform="rotate({{ 0 if loop.first else 90 }})">
+        <g fill="#20385d"><rect x="-27" y="-26" width="10" height="21" rx="3"/><rect x="17" y="-26" width="10" height="21" rx="3"/><rect x="-27" y="8" width="10" height="21" rx="3"/><rect x="17" y="8" width="10" height="21" rx="3"/></g>
+        <rect x="-18" y="-30" width="36" height="62" fill="#c6dcff" stroke="#2b60d0" stroke-width="2" rx="6"/><path d="M-11-21H11" stroke="#143978" stroke-width="7" stroke-linecap="round"/><path d="M0-29v-20m-8 8 8-8 8 8" stroke="#139081" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+      <circle r="4" fill="#1a57e3"/><path d="M0 0h80m-8-8 8 8-8 8" stroke="#1a57e3" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="3" y="81" text-anchor="middle" font-weight="600" font-size="14" fill="#174483">{{ tr('朝北，向右走','North · go right') if loop.first else tr('朝东，往前走','East · go forward') }}</text>
+    </g>
+    {% endfor %}
+  </svg>
+  <figcaption>{{ tr('绿色箭头是车头，蓝色箭头是希望移动的方向。','Green shows the nose. Blue shows the requested travel direction.') }}</figcaption>
+</figure>
+{% elif diagram == 'route' %}
+<figure class="lesson-fig route-fig">
+  <svg viewBox="0 0 520 221" role="img" aria-label="{{ tr('直线路径碰到障碍旁边的留空区域，应向外绕行。','A straight path cuts through the clearance around an obstacle. The detour keeps the body clear.') }}">
+    <defs><pattern id="tiles" x="20" y="20" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#ccdcf6" stroke-width="1.2" fill="none"/></pattern></defs>
+    <rect x="20" y="20" width="480" height="158" rx="6" fill="url(#tiles)"/>
+    <rect x="153" y="42" width="194" height="126" rx="43" fill="#ffeadc" stroke="#db7a32" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="202" y="89" width="96" height="32" rx="3" fill="#526787"/>
+    <path d="M65 66H452" stroke="#d56725" stroke-width="3" stroke-dasharray="7 5"/>
+    <path d="M65 66C110 65 108 16 160 16H361C400 16 408 65 452 66m-10-8 10 8-10 8" fill="none" stroke="#215cf3" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="65" cy="66" r="38" fill="#dceaff" fill-opacity=".65" stroke="#7ea9f3" stroke-width="1.5"/><circle cx="65" cy="66" r="5" fill="#215cf3"/>
+    <circle cx="453" cy="66" r="6" stroke="#215cf3" stroke-width="3" fill="#fff"/>
+    <g font-size="14" font-weight="600" text-anchor="middle"><text x="250" y="111" fill="white">{{ tr('障碍物','Obstacle') }}</text><text x="249" y="148" fill="#964c1c">{{ tr('车身要留出的空间','Clearance') }}</text><text x="63" y="128" fill="#12429e">{{ tr('车身','Rover') }}</text><text x="456" y="91" fill="#12429e">{{ tr('终点','Goal') }}</text></g>
+    <g font-size="14" fill="#415376"><path d="M76 204h36" stroke="#d56725" stroke-width="3" stroke-dasharray="5 4"/><text x="121" y="209">{{ tr('太靠近','Too close') }}</text><path d="M280 204h36" stroke="#215cf3" stroke-width="3"/><text x="325" y="209">{{ tr('留出余量','With clearance') }}</text></g>
+  </svg>
+  <figcaption>{{ tr('从上往下看，圆点代表车的中心，浅蓝色圆盘代表车身。','Top view. The dot is the centre and the blue disc is the rover’s footprint.') }}</figcaption>
+</figure>
+{% elif diagram == 'energy' %}
+<div class="flow-line inner-flow">{% for label in tr(['电池','驱动器','电机','车轮'],['Battery','Driver','Motor','Wheel']) %}<span>{{ label }}</span>{% if not loop.last %}{{ icon('arrow-right',17) }}{% endif %}{% endfor %}</div>
+{% else %}{{ unknown_diagram }}{% endif %}

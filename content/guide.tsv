@@ -1,0 +1,22 @@
+# key|path|navigation (zh)|navigation (en)|headline (zh)|headline (en)|summary (zh)|summary (en)|pdf pages|connections
+01|learn/mission|从任务开始|Set a goal|怎样才算停准了？|What counts as a good stop?|让小车走一米。先约定从哪里量、停在哪里、允许差多少。|Give a rover one metre to travel. Decide where to measure and how close is close enough.|1, 3|A K L
+02|learn/sense|看见周围|Sense|车轮怎么告诉小车走了多远？|How can a wheel measure distance?|用车轮上的一道白线，把转过的圈数换成走过的距离。|Turn a stripe on a wheel into a way of measuring travel.|12|F C B
+03|learn/estimate|判断位置|Estimate|轮子和相机，听谁的？|Wheels or camera? |一边说走了 103 厘米，另一边只看到 96 厘米。先查两条消息的时间。|The wheels say 103 cm and the camera says 96 cm. Check when each reading was taken.|13–14|G F J
+04|learn/plan|选择路线|Plan|走哪条路，什么时候慢下来？|Which way, and when to slow down?|在纸上画出一条路，再给沿途的几个位置写上到达时间。|Draw the route on paper, then put a time next to each point.|18–19|I C A
+05|learn/control|边走边改|Correct|怎样越靠近标线就走得越慢？|How can a rover ease up near the line?|算一算还差多少，让每次新读数都能改变下一步动作。|Use the remaining distance to adjust the next move, then measure again.|15–17|H G J
+06|learn/move|让车轮转动|Act|一句“往前走”怎么变成运动？|What actually turns the wheels?|从电池追到地面，看看小车为什么会空转。|Follow energy from the battery to the road. Find out why a spinning wheel can go nowhere.|4–11|D E C B
+07|learn/test|检查结果|Test|一次停准，能说明什么？|How much does one good stop prove?|拿一把独立的尺子，比较十次停车，再换一种地面。|Measure ten stops with a separate ruler and try a different surface.|22–24|L K A
+A|systems/tasks|任务与系统工程|Requirements|任务、规则与系统工程|Tasks, rules and systems engineering|把“快一点”改成可以检查的条件，再选方案。|Turn “a little faster” into a test before picking a design.|3|K L I
+B|systems/structure|结构与制造|Structure|机械结构、材料与制造|Structure, materials and manufacturing|支架没断，为什么相机还是对不准？|A bracket can stay in one piece and still spoil the view.|4–5|D G L
+C|systems/chassis|底盘与运动|Motion|底盘、运动学与动力学|Chassis, kinematics and dynamics|车头转了以后，向右还是同一个方向吗？|Does “right” still mean the same thing after a turn?|6–7|D F I
+D|systems/actuation|机构与电机|Mechanisms|任务机构、传动与执行器|Mechanisms, transmission and actuation|怎样让转得快的小电机提起一瓶水？|How can a fast little motor lift a bottle of water?|8–9|B E H
+E|systems/energy|供电与能源|Energy|电池、电力电子与能源管理|Batteries, power electronics and energy|两个部件单独工作都正常，一起开为什么会重启？|Why do two parts work alone but cause a restart together?|10–11|D J K
+F|systems/sensors|传感器与测量|Measurement|传感器、测量与信号处理|Sensors, measurement and signals|同一个角度量十遍都一样，就一定量准了吗？|Ten identical readings can still miss the real angle.|12|G H L
+G|systems/vision|视觉与定位|Vision|计算机视觉、定位与状态估计|Vision, localization and state estimation|从图里的一块标记，推到车在房间里的位置。|Go from a marker in a picture to the rover’s place in a room.|13–14|F I J
+H|systems/control|建模与控制|Control|数学建模、系统辨识与自动控制|Models, identification and control|先弄清小车对指令的反应，再决定怎么修正。|Understand how the rover responds before choosing a correction.|15–17|D F L
+I|systems/planning|规划与学习|Planning|路径规划、任务决策与机器人学习|Planning, decisions and robot learning|路线最短就一定最先到吗？遇到障碍怎么办？|Can a longer route be quicker? What happens when a path closes?|18–19|C G H
+J|systems/software|计算与通信|Computing|计算平台、嵌入式软件与通信|Computers, embedded software and communication|追踪一条指令，看它能不能准时到达。|Follow one command and find out if it can arrive on time.|20–21|E H K
+K|systems/people|人机协作|People|人机交互、可靠性与团队协作|Human interaction, reliability and teamwork|人和程序同时想接管小车，谁说了算？|Who is in charge when a person and a program both want to steer?|22|A J L
+L|systems/experiments|仿真与验证|Evidence|仿真、实验设计与科研验证|Simulation, experiments and evidence|电脑上停得准，换到真实地面还能停准吗？|What can a simulated stop tell us about a real floor?|23–24|A F H
+forms|more/robots|机器人形态|Robot types|换个身体，还能怎么动？|What changes with a different body?|用同一个问题看车、手、腿、飞行器和另外八种形态。|Take the same question from wheels to hands, legs, aircraft and eight more designs.|25|B C D
+teams|more/teams|课程与战队|Courses and teams|同一门知识，三种练法|One idea, three ways to practise|对照大学课程、FRC 和 RoboMaster，看看同一问题在哪里出现。|Compare how a university lab and two robotics competitions approach the same problem.|26|J K L

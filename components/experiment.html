@@ -1,0 +1,8 @@
+<div class="experiment" data-lab="{{ lab.key }}" {% if standalone %}id="{{ lab.key }}"{% endif %}>
+  <div class="experiment-top">{% if standalone %}<h2>{{ lab.title }}</h2>{% else %}<h3>{{ lab.title }}</h3>{% endif %}<button type="button" data-reset title="{{ tr('重置','Reset') }}" aria-label="{{ tr('重置','Reset') }}">{{ icon('rotate-ccw',16) }}</button></div>
+  <p>{{ lab.intro }}</p>
+  <div class="workbench"></div>
+  <noscript><p>{{ tr('开启 JavaScript 可拖动滑块。','Enable JavaScript for sliders.') }}</p></noscript>
+  <p class="limits">{{ lab.note }}</p>
+  {% if standalone %}<a class="text-link" href="{{ base }}{{ pages[lab.source].route }}">{{ tr('读懂原理','Read the lesson') }} · {{ pages[lab.source].short }}{{ icon('arrow-right',15) }}</a>{% endif %}
+</div>

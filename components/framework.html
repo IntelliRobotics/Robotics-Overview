@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 904" width="1280" height="904" role="img" aria-labelledby="title desc" lang="{{ 'en' if en else 'zh-Hans' }}">
+<title id="title">{{ tr('机器人整机框架 · 从一米停车看十二个系统','A one-metre stop through twelve robot systems') }}</title>
+<desc id="desc">{{ tr('车头在一米处停住。感知、估计、规划、控制、执行连成一圈。结构、底盘、能源与计算支撑动作，人可以干预，最后独立验证。','Sensing, estimation, planning, control and action form a loop. Structure, motion, power and computing support it. A person can intervene. Verify the outcome independently.') }}</desc>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="#537bc3"/></marker>
+  <pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#dce7ff"/></pattern>
+</defs>
+<style>
+  text { font-family: "Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;fill:#122440 }
+  .big {font-size:36px;font-weight:750;letter-spacing:-.7px}
+  .subtitle {font-size:18px;fill:#455c7b}
+  .tag {font-size:16px;font-weight:650;fill:#1958dc}
+  .token {font:700 20px Consolas,monospace;fill:#225de2;text-anchor:middle}
+  .name {font-size:21px;font-weight:680}
+  .question {font-size:17px;fill:#415a7a}
+  .note {font-size:15px;fill:#4b6386}
+  .connector {fill:none;stroke:#537bc3;stroke-width:2;marker-end:url(#arrow)}
+  .panel {fill:white;stroke:#c6d9f9;stroke-width:1.5}
+  a:hover .panel,a:focus .panel {stroke:#225df3;stroke-width:2.5}
+  a:hover .name,a:focus .name {fill:#225df3}
+</style>
+<rect width="1280" height="904" fill="#f5f9ff"/>
+<rect width="1280" height="540" fill="url(#paper)"/>
+<path d="M60 53H98" stroke="#225df3" stroke-width="5" stroke-linecap="round"/>
+<text x="112" y="59" class="tag">{{ tr('机器人入门   /   学科地图','ROBOTICS 101   /   SUBJECT MAP') }}</text>
+<text x="58" y="111" class="big">{{ tr('走一米，停在线上','One metre to the line') }}</text>
+<text x="1220" y="105" text-anchor="end" class="subtitle">{{ tr('沿箭头看动作，点击方框打开对应章节。','Follow the arrows. Select a box to open its chapter.') }}</text>
+{% set prefix='https://intellirobotics.github.io/Robotics-Overview/' ~ ('en/' if en else '') %}
+{% macro wide(key,x,y,w,title,desc) %}
+<a href="{{ prefix ~ pages[key].route }}" aria-label="{{ pages[key].title }}">
+  <g transform="translate({{x}} {{y}})">
+    <rect class="panel" width="{{w}}" height="94" rx="16"/>
+    <rect x="21" y="26" width="40" height="40" rx="11" fill="#eaf2ff"/>
+    <text x="41" y="53" class="token">{{ key }}</text><text x="80" y="38" class="name">{{ title }}</text>
+    <text x="80" y="67" class="question">{{ desc }}</text>
+  </g>
+</a>
+{% endmacro %}
+{{ wide('A',60,145,563,tr('任务与系统工程','Goals and requirements'),tr('车头停在 98 到 102 厘米，十次至少九次合格。','Stop in 98–102 cm on at least nine of ten runs.')) }}
+{{ wide('K',657,145,563,tr('人机交互与可靠性','People and reliability'),tr('谁在控制？什么时候允许起步，怎样交还控制权？','Who is driving? When can a person take over?')) }}
+<path class="connector" d="M341 239V260H617Q640 260 640 281"/>
+<path class="connector" d="M939 239V260H663Q640 260 640 281"/>
+{% set actions=[
+  ('F','感知','Sense','测到车轮转了几圈？','How many turns?','传感器与测量','Sensors'),
+  ('G','估计','Estimate','车头离线还有多远？','How much farther?','视觉与定位','Vision and location'),
+  ('I','规划','Plan','走哪条路，何时减速？','Which way and when?','路线与决策','Routes and decisions'),
+  ('H','控制','Control','轮子应该转多快？','How fast to turn?','计算修正量','Correction'),
+  ('D','执行','Act','怎样带动车轮？','What turns the tyre?','机构与电机','Motors and gears')] %}
+{% for key,z,e,qz,qe,tz,te in actions %}
+  {% set x=60+loop.index0*239 %}
+  <a href="{{ prefix ~ pages[key].route }}" aria-label="{{pages[key].title}}">
+    <g transform="translate({{ x }} 285)">
+      <rect class="panel" width="204" height="190" rx="16"/>
+      <text x="24" y="36" class="token">{{ key }}</text>
+      {{ drawings[loop.index0]|safe }}
+      <g text-anchor="middle">
+        <text x="102" y="109" class="name">{{tr(z,e)}}</text>
+        <text x="102" y="139" class="question">{{tr(qz,qe)}}</text>
+        <text x="102" y="167" class="note">{{tr(tz,te)}}</text>
+      </g>
+    </g>
+  </a>
+  {% if not loop.last %}<path d="M{{x+209}} 380h24" class="connector"/>{% endif %}
+{% endfor %}
+<path class="connector" stroke-dasharray="6 6" d="M1118 475v22q0 18-18 18H180q-18 0-18-18v-18"/>
+<rect x="393" y="493" width="494" height="43" fill="#f5f9ff" rx="15"/>
+<text x="640" y="521" text-anchor="middle" class="tag">{{tr('反馈   ·   再测一次，让实际结果改变下一步','Feedback   ·   Measure again to choose the next move')}}</text>
+<text x="60" y="572" class="name">{{ tr('每一步都离不开的支撑','What keeps the loop working') }}</text>
+{% for key,z,e,qz,qe in [
+  ('B','结构与制造','Structure','支架会不会弯？','Will the bracket bend?'),
+  ('C','底盘与运动','Motion','轮子有没有打滑？','Did the wheels slip?'),
+  ('E','供电与能源','Power','同时启动会掉电吗？','Will voltage drop?'),
+  ('J','计算与通信','Computing','指令能否准时到达？','Did the command arrive?')] %}
+  <a href="{{prefix ~ pages[key].route}}" aria-label="{{pages[key].title}}">
+    <g transform="translate({{60+loop.index0*295}} 595)">
+      <rect class="panel" width="275" height="103" rx="15"/>
+      <text x="30" y="41" class="token">{{key}}</text><text x="57" y="41" class="name">{{tr(z,e)}}</text>
+      <text x="23" y="75" class="question">{{tr(qz,qe)}}</text>
+    </g>
+  </a>
+{% endfor %}
+<path d="M640 702v31" class="connector"/>
+{{wide('L',60,739,1160,tr('仿真、实验与验证','Simulation and evidence'),tr('用独立的尺子复查每次停车。保留失败记录，换一种地面再试，回到开头的标准做判断。','Check each stop with a separate ruler. Keep failures. Try a new floor and compare with the initial goal.'))}}
+<text x="60" y="874" class="note">{{ tr('从零开始   ·   先读 01–07 课，再按 A–L 找感兴趣的问题。','New here? Start with lessons 01–07, then explore the A–L subjects.') }}</text>
+<text x="1220" y="874" class="note" text-anchor="end">intellirobotics.github.io/Robotics-Overview/</text>
+</svg>

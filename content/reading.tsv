@@ -1,0 +1,26 @@
+# number|systems|url|name zh|name en|question zh|question en
+01|J K|https://github.com/HighlanderRobotics/Highlanders-Training|FRC 8033 编程训练|FRC 8033 programming|从按下按钮读到车轮得到指令，找出哪一步负责取消动作。|Trace a button press to a wheel command. Which part cancels the action?
+02|E J H|https://github.com/zzh20200527/RM_robowalker_train|中国科大 RoboWalker 电控训练|USTC RoboWalker controls|画出一条电机指令和返回读数的路线，两者分别经过哪些设备？|Draw the path of a motor command and the reading that returns. Which devices does each pass?
+03|B D|https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/lecture-notes/|MIT 2.007 设计与制造|MIT 2.007 Design and Manufacturing|对照第 3 讲和第 13 讲，减速后省了什么，又牺牲了什么？|Read lectures 3 and 13. What does gearing trade for extra turning effort?
+04|C D|https://modernrobotics.northwestern.edu/|西北大学 Modern Robotics|Northwestern · Modern Robotics|对读第 5 章和第 13 章，关节转动与车轮转动分别改变了什么？|Compare chapters 5 and 13. What changes when a joint or a wheel turns?
+05|H|https://introcontrol.mit.edu/fall25/|MIT 6.310 反馈系统|MIT 6.310 Feedback Systems|先遮住结果，预测程序加上反馈后会改变哪一个动作。|Cover the result and predict how feedback will change the next action.
+06|F C|https://github.com/Mechanical-Advantage/ZumoTraining|FRC 6328 Zumo 训练|FRC 6328 Zumo training|先看挑战 2 和 8。怎样用尺子独立检查车轮给出的距离？|Start with challenges 2 and 8. How can a ruler check the distance reported by a wheel?
+07|H L|https://www.andrew.cmu.edu/course/24-451/labs/lab1/lab1.html|卡内基梅隆大学电机辨识实验|Carnegie Mellon motor identification lab|从转速曲线读出最后稳定的数值，再找完成六成左右变化的时刻。|Read the settled speed, then find when the response has covered roughly three fifths of the change.
+08|I|https://github.com/f1tenth/f1tenth_coursekit|F1TENTH 自动驾驶课程|F1TENTH autonomous racing|比较沿墙行驶和绕开障碍。两种任务分别需要知道周围哪些信息？|Compare following a wall with avoiding an obstacle. What information does each need?
+09|I G|https://manipulation.mit.edu/|MIT Robotic Manipulation|MIT Robotic Manipulation|先看运动规划一章。为什么光画出一条不碰墙的细线还不够？|Try the motion planning chapter. Why is a thin line that misses the wall insufficient?
+10|G|https://hello-world-vision.github.io/Vision_Website/docs/|浙江大学 RoboMaster 视觉组|Zhejiang University RoboMaster vision|找到图里的目标框以后，还缺什么信息才能知道目标有多远？|Once an object has a box around it, what else is needed to find its distance?
+11|A|https://www.ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/7f2bc41156a04ecb94a6c04546f122af_MIT16_842F15_Ses2_Req.pdf#page=9|MIT 16.842 需求定义，第 9 页|MIT 16.842 requirements, p. 9|一条好的需求怎样接受检验？|How would you test a requirement?
+12|B|https://frcdesign.org/learning-course/stage1/1a/section1-exercise4/|FRCDesign 车架练习|FRCDesign frame exercise|找一处决定安装位置的尺寸。|Find a dimension that locates a part.
+13|C|https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/swerve-drive-kinematics.html|WPILib 舵轮运动学|WPILib swerve kinematics|为什么可以让车轮反转来减少转向？|How can reversing wheel speed save steering travel?
+14|E|https://frcdocs.wpilib.org/en/latest/docs/hardware/hardware-basics/robot-battery.html|FRC 电池基础|FRC battery basics|为什么只看空载电压不够？|Why is unloaded voltage an incomplete test?
+15|G|https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html|WPILib 位姿估计|WPILib pose estimators|图像晚到时，程序如何利用过去的记录？|How can older estimates help when an image arrives late?
+16|J|https://docs.wpilib.org/en/stable/docs/software/commandbased/commands-v2/command-scheduler.html|WPILib 命令调度器|WPILib command scheduler|两个动作同时需要底盘时，谁能继续？|What happens when two commands require the same drive?
+17|K|https://www.team254.com/resources/|Team 254 训练资料|Team 254 training|怎样让新人接手一项练习？|How could you hand an exercise to a new member?
+18|L|https://docs.advantagekit.org/getting-started/common-issues/non-deterministic-data-sources/|AdvantageKit 日志回放|AdvantageKit log replay|哪些数据必须记录才能重现当时的决定？|Which inputs must be recorded to reproduce a decision?
+19|C|https://modernrobotics.northwestern.edu/chapters/chapter13/|Modern Robotics 第 13 章|Modern Robotics chapter 13|轮子的约束怎样限制运动？|How do wheel constraints restrict motion?
+20|D|https://modernrobotics.northwestern.edu/chapters/chapter5/|Modern Robotics 第 5 章|Modern Robotics chapter 5|机械臂完全伸直时还能朝哪个方向动？|Which way can a fully extended arm move?
+21|I|https://manipulation.mit.edu/trajectories.html|MIT 运动规划|MIT motion planning|转弯时车身需要留多少空间？|How much room does the body need around a bend?
+22|A|https://www.robotics.umich.edu/academics/courses/rob-450/|密歇根大学 ROB 450|Michigan ROB 450|怎样把整机交付拆成可检查的任务？|How would you split delivery into testable tasks?
+23|F|https://github.com/Mechanical-Advantage/ZumoTraining/blob/master/02-PrecisionPlease/README.md|Zumo 第 2 题|Zumo challenge 2|轮子计数怎样换成长度？|How does a count become distance?
+24|H|https://introcontrol.mit.edu/fall25/prelabs/prelab1/intro|MIT 反馈实验|MIT feedback prelab|两次读数之间发生了什么？|What happens between readings?
+25|L|https://github.com/HighlanderRobotics/Highlanders-Training/blob/main/Docs/2_Architecture/2.9_Simulation.md|FRC 8033 仿真练习|FRC 8033 simulation|没有实车时哪些步骤仍能测试？|Which steps still work without hardware?

@@ -1,0 +1,21 @@
+{% set en = config.theme.language == 'en' %}
+{% set here = page.meta.section if page and page.meta else 'none' %}
+{% set entries = [('home','', '首页','Home'),('learn','learn/mission/', '入门课程','Lessons'),('map','map/','学科地图','Map'),('labs','labs/','互动实验','Lab'),('glossary','glossary/','概念词典','Glossary'),('resources','resources/','拓展阅读','Explore')] %}
+<header class="md-header book-head" data-md-component="header" data-section="{{ here }}" data-edition="{{ 'en' if en else 'zh' }}" data-root="{{ base_url }}/" data-route="{{ page.url if page else '' }}">
+  <div class="shell bar">
+    <label for="__drawer" class="plain-icon hamburger" tabindex="0" role="button" aria-label="{{ 'Menu' if en else '菜单' }}">{% include ".icons/lucide/menu.svg" %}</label>
+    <a class="identity" href="{{ base_url }}/" data-md-component="logo"><img src="{{ 'atlas/mark.svg' | url }}" alt="" width="37" height="37"><span>{{ config.site_name }}</span></a>
+    <div class="md-header__title" data-md-component="header-title" hidden><span data-md-component="header-topic">{{ page.title if page else config.site_name }}</span></div>
+    <nav aria-label="{{ 'Main navigation' if en else '主导航' }}" class="routes">
+      {% for section, target, zh_label, en_label in entries %}
+      <a href="{{ base_url }}/{{ target }}" {% if here == section %} aria-current="{{ 'page' if page.url == target else 'true' }}"{% endif %}>{{ en_label if en else zh_label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="utilities">
+      <button type="button" class="finder-open" aria-label="{{ 'Search' if en else '搜索' }}" aria-controls="finder" aria-haspopup="dialog">{% include ".icons/lucide/search.svg" %}<span>{{ 'Search' if en else '搜索' }}</span><kbd>/</kbd></button>
+      <a id="language" href="{{ base_url }}/{{ '../' if en else 'en/' }}{{ page.url if page else '' }}" lang="{{ 'zh' if en else 'en' }}" hreflang="{{ 'zh' if en else 'en' }}" aria-label="{{ '中文' if en else 'EN · English' }}" title="{{ '切换至中文' if en else 'Switch to English' }}">{% include ".icons/lucide/languages.svg" %}<span>{{ '中文' if en else 'EN' }}</span></a>
+      <a class="repo-link plain-icon" href="https://github.com/IntelliRobotics/Robotics-Overview" aria-label="GitHub">{% include ".icons/fontawesome/brands/github.svg" %}</a>
+    </div>
+  </div>
+  {% if page and page.url and ('learn/' in page.url or 'systems/' in page.url or 'more/' in page.url) %}<div class="reading-bar" aria-hidden="true"></div>{% endif %}
+</header>

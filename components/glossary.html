@@ -1,0 +1,16 @@
+<div class="wide shell directory glossary">
+  <div class="page-heading"><div class="eyebrow">{{ tr('随读随查','A reading companion') }}</div>
+    <h1>{{ title }}</h1><p>{{ tr('每个词都有一句解释和一个例子。输入中文或英文都能查，点词条可以复制提问。','Each term comes with a definition and an example. Search in Chinese or English. Select a term to copy a question.') }}</p>
+  </div>
+  <div class="gloss-filter"><label>{{ icon('search',20) }}<input type="search" id="term-filter" aria-label="{{ tr('查找概念','Find a term') }}" placeholder="{{ tr('试试“反馈”或 encoder','Try “feedback” or 编码器') }}"></label><select aria-label="{{ tr('按主题筛选','Filter by subject') }}" id="category">
+    <option value="">{{ tr('所有主题','All subjects') }}</option><option value="learn">{{ tr('入门七课','First lessons') }}</option>{% for s in systems %}<option value="{{ s.key }}">{{ s.key }} · {{ s.short }}</option>{% endfor %}<option value="teams">{{ tr('竞赛','Competitions') }}</option>
+    </select><output id="counter">{{ terms|length }} {{ tr('个概念','terms') }}</output></div>
+  <div class="gloss-grid">
+  {% for key,t in terms.items() %}<section class="definition" id="{{ key }}" data-group="{{ 'learn' if t.group.isdigit() else t.group }}">
+    <a href="#{{ key }}" data-term="{{ key }}" aria-haspopup="dialog"><strong>{{ t.name }}</strong><span>{{ t.alt }}</span>{{ icon('plus',18) }}</a>
+    <p>{{ t.meaning }}</p><p class="example">{{ t.example }}</p>
+    <a class="text-link" href="{{ base }}{{ t.link }}">{{ pages[t.group].short }} {{ icon('arrow-right',14) }}</a>
+  </section>{% endfor %}
+  </div>
+  <p id="nothing" hidden>{{ tr('没有匹配的概念。试试更短的词，或切回所有主题。','No matching concept. Try a shorter term or select all subjects.') }}</p>
+</div>

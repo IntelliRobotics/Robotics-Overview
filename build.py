@@ -1,88 +1,225 @@
+"""Render the two editions with the same chapter identifiers and Zensical UI."""
+from __future__ import annotations
+
+import argparse
+import csv
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
 from pathlib import Path
-import shutil, subprocess, sys, json
-from html import escape
-base='https://intellirobotics.github.io/Robotics-Overview/'
-rows=[line.split('|') for line in Path('lessons.txt').read_text(encoding='utf8').splitlines()]
-assert len(rows)==24 and all(len(r)==9 for r in rows)
-for en in (False,True):
- def tr(zh,eng):return eng if en else zh
- lang=tr('zh','en')
- docs=Path('docs-'+lang)
- docs.mkdir(exist_ok=True)
- shutil.copytree('assets',docs/'assets',dirs_exist_ok=True)
- lessons=rows[int(en)::2]
- home=tr('学习地图','Learning map')
- name=tr('机器人入门','Robotics Overview')
- nav=[{home:'index.md'}]
- cards=''
- for i,(key,title,field,term,meaning,intro,example,q,a) in enumerate(lessons):
-  assert key==chr(65+i) and '{'+term+'}' in intro
-  n=f'{i+1:02}'
-  slug=key.lower()
-  nav.append({n+' · '+field:slug+'.md'})
-  cards+=f'<a href="{slug}/"><b>{n} <span>↗</span></b><strong>{title}</strong><small>{field}</small></a>'
-  intro=intro.replace('{'+term+'}',f'<button class="term" aria-haspopup="dialog" data-def="{meaning}">{term}</button>')
-  prompt=tr(f'我刚开始学习机器人。请用小车送水的例子，先用日常语言解释“{term}”，再和我一起分析这个问题：{q} 每次只问我一个引导问题，等我回答再往下讲。遇到新词先解释，最后换一个场景考我。',f'I am new to robotics. Explain {term} in everyday language using a cart carrying water. Help me reason through this question: {q} Ask one guiding question at a time and wait for my reply. Define new words first. Finish with a different scenario.')
-  lab=''
-  if key=='H':
-   lab=f"""<div class="lab"><label>{tr('每轮走剩余距离的百分之几？','How much of the gap per turn?')} <output>50%</output><input type="range" min="25" max="200" step="25" value="50"></label><div id="plot"></div><small>{tr('虚线是终点。负数表示越过终点，单位为厘米。','The dashed line is the goal. Negative gaps mean overshoot. Values in cm.')}</small></div>"""
-  nextlink=tr('回到学习地图','Back to map') if i==11 else lessons[i+1][1]
-  href='index.md' if i==11 else chr(98+i)+'.md'
-  (docs/(slug+'.md')).write_text(f"""<div class="meta">{n} / 12　 ·　 {field}</div>
 
-# {title}
+from bs4 import BeautifulSoup
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup
 
-{intro}
-
-## {tr('跟着算一算' if key in 'CDEFGHIJL' else '试试看','Work through an example')}
-
-{example}
-
-{lab}
-
-## {tr('先猜，再看答案','Make a prediction')}
-
-{q}
-
-<details><summary>{tr('展开思路','Show reasoning')}</summary><p>{a}</p></details>
-
-<div class="ask"><button>{tr('复制提问','Copy prompt')}</button><strong>{tr('问问 AI','Ask AI')}</strong><p>{prompt}</p></div>
-
-<a class="next" href="{href}">{nextlink} →</a>
-""",encoding='utf8')
- (docs/'index.md').write_text(f"""---
-hide:
-  - navigation
-  - toc
-  - title
----
-
-<section class="hero"><div><div class="meta">ROBOTICS　 /　 01 — 12</div><h1>{tr('让小车送一杯水','Deliver a cup of water')}</h1><p>{tr('怎样让它绕开椅子，停在线边，还不洒水？从这个小任务出发，认识机器人的 12 个系统。无需编程基础。','Can a cart avoid a chair, stop at a line and keep the water in the cup? Explore 12 robot systems. No coding experience needed.')}</p><a class="start" href="a/">{tr('从第一课开始','Start lesson one')}　→</a></div><img src="assets/cart.svg" alt="{tr('双轮小车载着一杯水驶向终点','A wheeled cart carrying water toward the finish')}"></section>
-
-<div class="maphead"><h2>{home}</h2><span>{tr('点击','Select a ')}<button class="term" data-def="{tr('机器人能接收周围的信息，按规则决定下一步，再通过动作影响周围的世界。','A robot can sense its surroundings, choose actions using rules and act on the world.')}">{tr('机器人','robot')}</button>{tr('这样的下划线词查看解释',' or another underlined term for a definition')}</span></div>
-<div class="cards">{cards}</div>
-
-## {tr('把 12 课连起来','Connect the lessons')}
-
-{tr('想象小车没能停住。先沿五条线排查，每条线都从一个能观察到的现象开始。','Imagine the cart missed its stop. Trace five questions back to the lessons.')}
-
-{tr('- 能量从哪来？看 [电池](e.md) 在起步时能否供电。\n- 力怎么传？看 [齿轮](d.md) 能否带动 [车轮](c.md)。\n- 消息可靠吗？核对 [读数](f.md)、[位置](g.md) 和 [时间](j.md)。\n- 谁决定动作？核对 [路线](i.md)、[纠偏](h.md) 和 [控制权](k.md)。\n- 怎样证明修好了？按 [任务条件](a.md) 检查 [托盘](b.md)，再做 [独立测试](l.md)。','- Energy — Can the [battery](e.md) supply startup power?\n- Force — Can the [gears](d.md) drive the [wheels](c.md)?\n- Information — Check [readings](f.md), [position](g.md) and [time](j.md).\n- Decisions — Review the [route](i.md), [corrections](h.md) and [authority](k.md).\n- Evidence — Check the [tray](b.md) against the [task](a.md) and [test again](l.md).')}
-""",encoding='utf8')
- conf=Path(lang+'.toml')
- conf.write_text(f"""[project]
-site_name = "{name}"
-site_url = "{base+tr('','en/')}"
-docs_dir = "{docs}"
-site_dir = "{tr('site','site/en')}"
-extra_css = ["assets/style.css"]
-extra_javascript = ["assets/app.js"]
-nav = {json.dumps(nav,ensure_ascii=False).replace('": ', '" = ')}
-[project.theme]
-language = "{lang}"
-logo = "assets/logo.svg"
-favicon = "assets/logo.svg"
-font = false
-""",encoding='utf8')
- subprocess.run([sys.executable,'-m','zensical','build','-f',str(conf),'--clean'],check=True)
+ROOT = Path(__file__).resolve().parent
+os.chdir(ROOT)
+STAGE = ROOT / ".stage"
+CONTENT = ROOT / "content"
+TEMPLATES = Environment(loader=FileSystemLoader("components"), autoescape=True,
+                        trim_blocks=True, lstrip_blocks=True, undefined=StrictUndefined)
+SITE = ROOT / "site"
+PUBLIC = "https://intellirobotics.github.io/Robotics-Overview/"
+REPO = "https://github.com/IntelliRobotics/Robotics-Overview"
+PAGES = {
+    "": ("机器人是怎么动起来的？", "How does a robot move?",
+         "从一辆小车出发，用七节入门课和可交互的学科地图，读懂机器人。",
+         "Start with one rover. See how a robot works in seven short lessons and an interactive map."),
+    "map": ("学科地图", "Subject map", "跟着一次停车，理清十二个系统怎样配合。", "Trace one stop through twelve connected systems."),
+    "labs": ("互动实验", "Interactive lab", "改变一个条件，看看结果为什么跟着变。", "Change one condition and see how it affects the outcome."),
+    "glossary": ("概念词典", "Glossary", "用中文或英文查词，配合实例回到正文。", "Look up a word in either language and read it in context."),
+    "resources": ("拓展阅读", "Further reading", "不同的机器人、大学课程、战队训练和十套教学资料。", "Robot designs, university courses, team training and ten reading guides."),
+}
 
 
+def rows(name):
+    with (CONTENT / f"{name}.tsv").open(encoding="utf-8-sig") as f:
+        for r in csv.reader(f, delimiter="|", quoting=csv.QUOTE_NONE):
+            if r and not r[0].startswith("#"):
+                yield [s.strip() for s in r]
+
+
+def write(dest, text):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(text, encoding="utf-8", newline="\n")
+
+
+def pack(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+def icon(key, size=20):
+    """Inline the same Lucide symbols as the Zensical theme."""
+    import zensical_ui
+    path = Path(zensical_ui.__file__).parent / "templates" / ".icons" / "lucide" / f"{key}.svg"
+    svg = path.read_text(encoding="utf-8").strip()
+    svg = re.sub(r'\s(?:width|height)="[^"]+"', "", svg)
+    return Markup(svg.replace("<svg ", f'<svg aria-hidden="true" width="{size}" height="{size}" '))
+
+
+class Edition:
+    def __init__(self, lang):
+        self.lang = lang
+        self.en = lang == "en"
+        self.docs = STAGE / lang
+        self.target = STAGE / "en-site" if self.en else SITE
+        self.config = "zensical.en.toml" if self.en else "zensical.toml"
+        i = int(self.en)
+        self.pages = {}
+        for r in rows("guide"):
+            assert len(r) == 10, r
+            key, route = r[:2]
+            self.pages[key] = dict(key=key, route=route + "/", short=r[2+i],
+                                   title=r[4+i], desc=r[6+i], source=r[8], related=r[9].split())
+        self.lessons = [d for k, d in self.pages.items() if k.isdigit()]
+        self.systems = [d for k, d in self.pages.items() if len(k) == 1]
+        self.steps = [dict(key=r[0], label=r[1+i], question=r[3+i], answer=r[5+i])
+                      for r in rows("steps")]
+        self.terms = {}
+        for r in rows("terms"):
+            assert len(r) == 8 and r[0] not in self.terms, r
+            page, _, anchor = r[1].partition("#")
+            self.terms[r[0]] = dict(name=r[2+i], alt=r[3-i], meaning=r[4+i], example=r[6+i],
+                                   group=page, link=self.pages[page]["route"] + ("#" + anchor if anchor else ""))
+        self.labs = {}
+        for r in rows("labs"):
+            assert len(r) == 10, r
+            self.labs[r[0]] = dict(key=r[0], source=r[1], title=r[2+i], intro=r[4+i],
+                                  note=r[6+i], prompt=r[8+i])
+        self.sources = {}
+        for r in rows("reading"):
+            assert len(r) == 7, r
+            self.sources[r[0]] = dict(key=r[0], group=r[1].split(), url=r[2], name=r[3+i], task=r[5+i])
+        self.base = "./"
+
+    def tr(self, zh, en):
+        return en if self.en else zh
+
+    def render(self, name, **data):
+        return TEMPLATES.get_template(name+".html").render(
+            en=self.en, tr=self.tr, base=self.base, pages=self.pages, lessons=self.lessons,
+            systems=self.systems, steps=self.steps, terms=self.terms, labs=self.labs,
+            sources=self.sources, rows=rows, icon=icon, **data).strip()
+
+    def term(self, match):
+        key, text = match.groups()
+        term = self.terms[key]
+        label = html.escape(text or term["name"])
+        return (f'<a class="term" href="{self.base}glossary/#{key}" data-term="{key}" '
+                f'aria-haspopup="dialog">{label}</a>')
+
+    def block(self, match):
+        kind, key = match.groups()
+        if kind == "lab":
+            return self.render("experiment", lab=self.labs[key], standalone=False)
+        if kind == "diagram":
+            return self.render("diagrams", diagram=key)
+        if kind == "flow":
+            return self.render("loop", current=key)
+        raise ValueError(match.group(0))
+
+    def write_page(self, route, title, desc, section, body):
+        slug = route.rstrip("/") or "index"
+        meta = dict(title=title, description=desc, section=section)
+        front = "\n".join(f"{k}: {pack(v)}" for k, v in meta.items())
+        write(self.docs / f"{slug}.md", f"---\n{front}\n---\n\n{body}\n")
+
+    def article(self, key, item):
+        section = "learn" if key.isdigit() else "map" if len(key)==1 else "resources"
+        source = (CONTENT / self.lang / f"{key}.md").read_text(encoding="utf-8").strip()
+        main, check = source.split("\n---\n")
+        fields = [s.strip() for s in check.split("\n") if s.strip()]
+        if len(fields) != 3:
+            raise ValueError(f"{key}: expected question, answer and AI prompt")
+        q, answer, prompt = fields
+        main = re.sub(r"\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]", self.term, main)
+        main = re.sub(r"\{\{(\w+):([\w-]+)\}\}", self.block, main)
+        order = list(self.pages)
+        idx = order.index(key)
+        prev = self.pages[order[idx-1]] if idx else None
+        next_ = self.pages[order[idx+1]] if idx+1 < len(order) else None
+        before = self.render("article-start", item=item, kind=section)
+        after = self.render("article-end", item=item, q=q, answer=answer, prompt=prompt,
+                            previous=prev, following=next_, kind=section)
+        self.write_page(item["route"], item["title"], item["desc"], section,
+                        f"{before}\n\n{main}\n\n{after}")
+
+    def prepare(self):
+        self.docs.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(ROOT / "assets", self.docs / "atlas", dirs_exist_ok=True)
+        write(self.docs / "atlas" / "terms.js", "window.robotTerms="+pack(self.terms)+";\n")
+        drawings = [(ROOT / "assets" / f"step-{n}.svg").read_text(encoding="utf-8")
+                     .replace("<svg ", '<svg x="60" y="10" width="84" height="68" ', 1)
+                    for n in range(1, 6)]
+        write(self.docs / "atlas/framework.svg", self.render("framework", drawings=drawings))
+        i = int(self.en)
+        for route, titles in PAGES.items():
+            self.base = "" if route else "./"  # Zensical resolves these from the Markdown file, not the HTML folder.
+            name = route or "home"
+            body = self.render(name, title=titles[i], desc=titles[2+i])
+            self.write_page(route, titles[i], titles[2+i], name, body)
+        for key, item in self.pages.items():
+            self.base = "../" * (item["route"].count("/") - 1)
+            self.article(key, item)
+
+    def build(self):
+        self.prepare()
+        subprocess.run([sys.executable, "-m", "zensical", "build", "--clean", "--strict",
+                        "--config-file", self.config], check=True)
+        # Index rendered prose. The small, local index supports literal CJK substrings.
+        index = []
+        routes = [s+"/" if s else "" for s in PAGES] + [p["route"] for p in self.pages.values()]
+        for route in routes:
+            path = self.target / route / "index.html"
+            soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+            article = soup.select_one("article")
+            assert article and len(article.select("h1")) == 1, route
+            title = soup.select_one("title").get_text().split(" - ")[0].strip()
+            if not route:
+                title = PAGES[""][int(self.en)]
+            desc = soup.select_one('meta[name="description"]')["content"]
+            index.append([route, title, desc, ""])
+            if route == "glossary/":
+                continue
+            for el in article.select(".prompt, .read-next, .book-loop, svg, .article-footer"):
+                el.decompose()
+            anchor, heading, chunk = "", "", []
+            def finish():
+                if chunk or heading:
+                    index.append([route + ("#" + anchor if anchor else ""), title,
+                                  " ".join(chunk), heading])
+            for el in article.select("h2, h3, p, tr, li, summary"):
+                if el.name in ["h2","h3"]:
+                    finish()
+                    parent = el.find_parent(attrs={"data-lab": True})
+                    anchor = el.get("id") or (parent.get("id") if parent else "") or ""
+                    heading, chunk = el.get_text(" ",strip=True), []
+                elif not el.find(["p","li","h2","h3"]):
+                    chunk.append(el.get_text(" ",strip=True))
+            finish()
+        write(self.target / "atlas/search.json", pack(index))
+        print(f"{self.lang}: {len(routes)} pages / {len(self.terms)} terms / {len(self.labs)} experiments")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--prepare", action="store_true", help="Stage Markdown for zensical serve")
+    args = parser.parse_args()
+    for lang in ("zh", "en"):
+        edition = Edition(lang)
+        if args.prepare:
+            edition.prepare()
+        else:
+            edition.build()
+    if not args.prepare:
+        shutil.copytree(STAGE / "en-site", SITE / "en", dirs_exist_ok=True)
+        write(SITE / ".nojekyll", "")
+        write(SITE / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {PUBLIC}sitemap.xml\nSitemap: {PUBLIC}en/sitemap.xml\n")
+
+
+if __name__ == "__main__":
+    main()

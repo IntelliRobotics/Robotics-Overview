@@ -1,0 +1,16 @@
+<div class="wide shell directory lab-directory">
+<div class="page-heading"><div class="eyebrow">{{ tr('动手学机器人','Hands-on robotics') }}</div>
+<h1>{{ title }}</h1><p>{{ tr('这些实验都在浏览器里完成。先猜一猜，再拖动滑块，看哪一个条件改变了结果。','All of these experiments run in your browser. Make a prediction, move a slider and compare the results.') }}</p></div>
+<div class="lab-layout">
+  <nav class="lab-index" aria-label="{{ title }}">
+    {% for lab in labs.values() %}<a href="#{{ lab.key }}"><b>{{ '%02d'|format(loop.index) }}</b>{{ lab.title }}</a>{% endfor %}
+  </nav>
+  <div class="lab-pages">
+    {% for lab in labs.values() %}
+    <section class="lab-chapter">
+      {% set standalone = true %}{% include 'experiment.html' %}
+      {% set prompt=lab.prompt %}{% include 'prompt.html' %}
+    </section>
+    {% endfor %}
+  </div>
+</div></div>

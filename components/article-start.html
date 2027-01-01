@@ -1,0 +1,14 @@
+<div class="article-head" data-key="{{ item.key }}" data-kind="{{ kind }}">
+  <div class="crumbs">
+  {% if kind == 'learn' %}
+    <a href="{{ base }}#start">{{ tr('入门课程','Lessons') }}</a>{{ icon('chevron-right',14) }}<span>{{ tr('第 ' ~ item.key ~ ' 课','Lesson ' ~ item.key) }} / 07</span>
+  {% elif kind == 'map' %}
+    <a href="{{ base }}map/#systems">{{ tr('学科地图','Subject map') }}</a>{{ icon('chevron-right',14) }}<span>{{ tr('系统','System') }} {{ item.key }}</span>
+    {% set intro = {'A':'01','B':'06','C':'06','D':'06','E':'06','F':'02','G':'03','H':'05','I':'04','J':'03','K':'01','L':'07'}[item.key] %}
+    <a class="recap" href="{{ base }}{{ pages[intro].route }}">{{ icon('book-open',15) }}{{ tr('相关入门课','Review lesson') }} {{ intro }} · {{ pages[intro].short }}</a>
+  {% else %}<a href="{{ base }}resources/">{{ tr('拓展阅读','Explore') }}</a>{{ icon('chevron-right',14) }}<span>{{ item.short }}</span>{% endif %}
+  </div>
+  <h1>{{ item.title }}</h1>
+  <p class="deck">{{ item.desc }}</p>
+  {% if item.key == '01' %}<p class="tiny-hint">{{ icon('pointer',17) }}{{ tr('遇到带虚线的词，点一下就能看解释。','Select any dotted term to see an explanation.') }}</p>{% endif %}
+</div>

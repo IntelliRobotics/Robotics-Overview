@@ -1,0 +1,47 @@
+<div class="wide shell directory map-directory">
+  <div class="page-heading"><div class="eyebrow">{{ tr('整机框架','The whole robot') }}</div><h1>{{ title }}</h1>
+    <p>{{ tr('先看小车怎样完成一次动作，再沿着能量、力、信息、控制和验证，找到你想学的方向。','Start with a single move. Then follow energy, force, information, control or evidence to find a subject to explore.') }}</p>
+  </div>
+  <div class="map-export">
+    <a href="{{ base }}atlas/framework.svg" target="_blank" rel="noopener">{{ icon('expand', 17) }}{{ tr('打开十二系统全景图','Open the twelve-system diagram') }}</a>
+    <a download="{{ 'robotics-map-en' if en else 'robotics-map-zh' }}.svg" href="{{ base }}atlas/framework.svg">{{ icon('download', 17) }}{{ tr('保存图片','Save image') }}</a>
+  </div>
+  <section class="action-map">
+    <div class="map-cap"><a href="{{ base }}learn/mission/">{{ icon('flag',18) }} {{ tr('任务 · 走一米，停在标线上','Goal · Travel one metre and stop at the line') }}</a></div>
+    {% set current = '' %}{% include 'loop.html' %}
+    <div class="map-base">
+      <a href="{{ base }}systems/energy/">{{ icon('battery-charging') }}{{ tr('电池供应能量','Power from the battery') }}</a>
+      <a href="{{ base }}systems/software/">{{ icon('circuit-board') }}{{ tr('计算与通信传递指令','Computers send instructions') }}</a>
+      <a href="{{ base }}systems/people/">{{ icon('hand') }}{{ tr('人随时能接管','A person can take over') }}</a>
+      <a href="{{ base }}learn/test/">{{ icon('ruler') }}{{ tr('用尺子独立检验','A ruler checks the result') }}</a>
+    </div>
+  </section>
+  <section class="page-block perspectives" id="perspectives">
+    <div class="block-top"><h2>{{ tr('沿五条线追踪一个车轮','Five ways to trace a wheel') }}</h2></div>
+    <div class="switches" aria-label="{{ tr('选择观察视角','Choose a perspective') }}">
+      {% for row in rows('flows') %}<button type="button" data-view="{{ loop.index }}" aria-controls="view-{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ icon(row[0],17) }}{{ tr(row[1],row[2]) }}</button>{% endfor %}
+    </div>
+    {% for row in rows('flows') %}
+    <div class="view" data-panel="{{ loop.index }}" id="view-{{ loop.index }}">
+      <h3>{{ tr(row[3],row[4]) }}</h3>
+      <div class="flow-line">
+      {% for key in row[5].split() %}<a href="{{ base }}{{ pages[key].route }}"><small>{{ key }}</small>{{ tr(row[6],row[7]).split('/')[loop.index0] }}</a>{% if not loop.last %}{{ icon('arrow-right',20) }}{% endif %}{% endfor %}
+      </div><p>{{ tr(row[8],row[9]) }}</p>
+    </div>
+    {% endfor %}
+  </section>
+  <section class="page-block" id="systems">
+    <div class="block-top"><h2>{{ tr('十二个系统，从哪一个开始？','Where to start among twelve systems') }}</h2></div>
+    <p class="block-hint">{{ tr('字母对应原文编号。先挑感兴趣的问题，每篇末尾都能找到相关系统。','Letters match the source guide. Pick a question. Each chapter points to connected subjects.') }}</p>
+    {% for group in [('ABCD','造一台能动的机器','Build a machine that moves'),('EFGH','供电、测量和修正','Power, measure and correct'),('IJKL','决策、协作和验证','Plan, collaborate and test')] %}
+    <h3 class="group-label">{{ tr(group[1],group[2]) }}</h3>
+    <div class="system-grid">
+    {% for key in group[0] %}{% set p = pages[key] %}
+      <a href="{{ base }}{{ p.route }}"><span><b>{{ key }}</b>{{ icon('arrow-up-right',18) }}</span><strong>{{ p.short }}</strong><p>{{ p.desc }}</p></a>
+    {% endfor %}
+    </div>
+    {% endfor %}
+  </section>
+  <section class="page-block map-end"><a class="text-link" href="{{ base }}learn/mission/">{{ tr('回到第一课','Start lesson 1') }}{{ icon('arrow-right',16) }}</a>
+  <a class="text-link" href="{{ base }}more/robots/">{{ tr('换成机械臂、四足机器人或无人机呢？','What changes for an arm, quadruped or drone?') }}{{ icon('arrow-right',16) }}</a></section>
+</div>

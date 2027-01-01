@@ -1,0 +1,6 @@
+# stage|zh|en|question zh|question en|result zh|result en
+02|感知|Sense|周围有什么？|What can I measure?|车轮转过了 4 圈。|The wheel has made four turns.
+03|估计|Estimate|我在哪里？|Where am I?|每圈走 20 厘米，估计已走 80 厘米。|At 20 cm per turn, I’ve likely covered 80 cm.
+04|规划|Plan|接下来怎么走？|Where next?|沿直线再走 20 厘米，逐渐减速。|Cover 20 more centimetres, slowing as I go.
+05|控制|Control|该怎么调整？|What should change?|只剩 5 厘米了，降低车轮的目标转速。|Only 5 cm left. Ask the wheels to turn more slowly.
+06|执行|Act|怎么动起来？|What makes me move?|电机带动车轮，轮胎和地面相互作用。|Motors turn the wheels. The tyres push against the floor.

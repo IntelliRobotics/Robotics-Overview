@@ -1,0 +1,12 @@
+<div class="book-loop{{ ' compact' if current else '' }}">
+  <div class="loop-row">
+    {% for s in steps %}
+      <a class="step s{{ loop.index }}" href="{{ base }}{{ pages[s.key].route }}" {% if s.key == current %}aria-current="step"{% endif %}>
+        <img loading="{{ 'eager' if not current else 'lazy' }}" alt="" width="84" height="68" src="{{ base }}atlas/step-{{ loop.index }}.svg">
+        <div><strong>{{ s.label }}</strong><span>{{ s.question }}</span></div>
+      </a>
+      {% if not loop.last %}<i class="connector" aria-hidden="true"></i>{% endif %}
+    {% endfor %}
+  </div>
+  <div class="loop-back"><a href="{{ base }}glossary/#feedback" class="loop-explain" data-term="feedback" aria-haspopup="dialog">{{ icon('refresh-cw',15) }}<b>{{ tr('反馈','Feedback') }}</b><span>{{ tr('再测一次，看看还差多远','Measure again. How far is left?') }}</span></a></div>
+</div>

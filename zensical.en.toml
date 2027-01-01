@@ -1,0 +1,63 @@
+[project]
+site_name = "Robotics 101"
+site_url = "https://intellirobotics.github.io/Robotics-Overview/en/"
+site_description = "Discover how robots work by following a little rover as it travels one metre."
+docs_dir = ".stage/en"
+site_dir = ".stage/en-site"
+use_directory_urls = true
+extra_css = ["atlas/guide.css"]
+extra_javascript = ["atlas/terms.js", "atlas/guide.js", "atlas/labs.js"]
+nav = [
+  { "Home" = "index.md" },
+  { "First seven lessons" = [
+    { "01 · Set a goal" = "learn/mission.md" },
+    { "02 · Sense" = "learn/sense.md" },
+    { "03 · Estimate" = "learn/estimate.md" },
+    { "04 · Plan" = "learn/plan.md" },
+    { "05 · Correct" = "learn/control.md" },
+    { "06 · Act" = "learn/move.md" },
+    { "07 · Test" = "learn/test.md" },
+  ] },
+  { "Subject map" = "map.md" },
+  { "Twelve systems" = [
+    { "A · Requirements" = "systems/tasks.md" },
+    { "B · Structure" = "systems/structure.md" },
+    { "C · Motion" = "systems/chassis.md" },
+    { "D · Mechanisms" = "systems/actuation.md" },
+    { "E · Energy" = "systems/energy.md" },
+    { "F · Measurement" = "systems/sensors.md" },
+    { "G · Vision" = "systems/vision.md" },
+    { "H · Control" = "systems/control.md" },
+    { "I · Planning" = "systems/planning.md" },
+    { "J · Computing" = "systems/software.md" },
+    { "K · People" = "systems/people.md" },
+    { "L · Evidence" = "systems/experiments.md" },
+  ] },
+  { "Experiments" = "labs.md" },
+  { "Glossary" = "glossary.md" },
+  { "Beyond the rover" = [
+    { "Robot types" = "more/robots.md" },
+    { "Courses and teams" = "more/teams.md" },
+  ] },
+  { "Reading list" = "resources.md" },
+]
+
+[project.theme]
+variant = "modern"
+custom_dir = "overrides"
+language = "en"
+logo = "atlas/mark.svg"
+favicon = "atlas/mark.svg"
+font = false
+features = ["navigation.tracking", "toc.follow"]
+
+[project.plugins.search]
+enabled = false
+
+[project.markdown_extensions]
+attr_list = {}
+tables = {}
+md_in_html = {}
+admonition = {}
+pymdownx.details = {}
+toc = { permalink = false, toc_depth = 2 }

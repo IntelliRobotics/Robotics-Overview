@@ -1,0 +1,6 @@
+# icon|zh|en|question zh|question en|links|nodes zh|nodes en|explanation zh|explanation en
+zap|能量|Energy|动力从哪里来？|Where does energy go?|E E D C|电池供电/驱动器调节/电机转动/小车运动|Battery/Driver/Motor/Motion|一部分能量变成了热。两组电机一起启动时，先看同一时刻电池的表现。|Some energy becomes heat. When motors start together, look at the battery at that instant.
+cog|力|Force|谁在推动小车？|What pushes the rover?|D D C B|电机拧轴/齿轮传递/轮胎推地/车架前进|Motor shaft/Gears/Tyre on floor/Frame moves|轮胎向后推地，地面向前推轮胎。换到光滑地面上，轮子可能空转。|The tyre pushes back and the floor pushes forward. On a slippery floor the wheel may spin instead.
+radio|信息|Information|小车怎么知道自己在哪儿？|How does it know where it is?|F J G G|记录圈数/标上时间/换算距离/判断位置|Count turns/Time-stamp/Find distance/Estimate pose|比较轮子和相机之前，要先让它们描述同一个时刻、同一个方向。|Before comparing a picture and a wheel count, align the time and direction.
+sliders-horizontal|控制|Control|谁决定轮子转多快？|Who chooses the speed?|A I H D|设定目标/安排路线/按差距调整/车轮转动|Set a goal/Plan a route/Correct/Turn wheels|距离标线近了，就放慢一点。动作发生后再测一次，让结果影响下一次指令。|Ease up near the line. Measure again and let that result shape the next command.
+clipboard-check|验证|Evidence|怎样知道停准了？|How do we know it worked?|A L K L|约定标准/重复测试/记录异常/换地面复查|Set a test/Repeat/Log faults/Retest|拿独立的尺子量车头。记下每次停车的位置，也保留没停住的那一次。|Check the front edge with a separate ruler. Record every stop, including failed attempts.

@@ -1,0 +1,22 @@
+<div class="wide shell directory resources">
+  <div class="page-heading"><div class="eyebrow">{{ tr('学完第一米之后','After the first metre') }}</div><h1>{{ title }}</h1><p>{{ tr('换一种机器人，或者看看大学课堂和战队怎样研究同一个问题。','Try another kind of robot, or compare a university lab with a robotics team.') }}</p></div>
+  <div class="two-more">
+    {% for k,ico in [('forms','bot'),('teams','graduation-cap')] %}
+    <a href="{{ base }}{{ pages[k].route }}">{{ icon(ico,31) }}<div><h2>{{ pages[k].title }}</h2><p>{{ pages[k].desc }}</p></div>{{ icon('arrow-right',21) }}</a>
+    {% endfor %}
+  </div>
+  <section class="page-block" id="reading">
+    <div class="block-top"><h2>{{ tr('十套教学资料，带着问题读','Ten guided readings') }}</h2></div>
+    <p class="block-hint">{{ tr('资料来自原文第 27 页。点标题访问原站，点右侧学科回到基础讲解。部分资料使用英文。','From page 27 of the source guide. Select a title for the original material, or a subject to review the basics. Some resources are in Chinese.') }}</p>
+    <div class="reading-list">
+    {% for r in sources.values() if r.key|int <= 10 %}
+      <div><span>{{ r.key }}</span><div><a class="source-link" href="{{ r.url }}">{{ r.name }}{{ icon('arrow-up-right',15) }}</a><p>{{ r.task }}</p></div><a class="text-link" href="{{ base }}{{ pages[r.group[0]].route }}">{{ pages[r.group[0]].short }}{{ icon('arrow-right',15) }}</a></div>
+    {% endfor %}
+    </div>
+  </section>
+  <section class="page-block source-credit">
+    <h2>{{ tr('这本指南怎么读','About this guide') }}</h2>
+    <p>{{ tr('本书根据《机器人知识体系与学科地图》（ERIC / ROBOTICS，共 27 页）重新编写。第 1 页的动作循环是七节入门课的起点，第 2 至 24 页的 A–L 编号保留在学科地图里。第 25 至 27 页对应机器人形态、战队训练与本页书单。','This guide adapts the 27-page 机器人知识体系与学科地图 (ERIC / ROBOTICS). Page 1 inspires the seven lessons. Pages 2–24 supply the A–L subjects. Pages 25–27 connect robot types, team training and these readings.') }}</p>
+    <p>{{ tr('一米停车、各页自测及部分数字是为练习构造的例子。实验采用简化条件，不代表实车测试结果。原文另提到的 Excel 逐点索引未包含在本书中。','The one-metre task, review questions and some numbers are teaching examples. Lab calculations use simplified assumptions and do not report hardware tests. The separate item-by-item spreadsheet mentioned in the source is outside this guide.') }}</p>
+  </section>
+</div>
